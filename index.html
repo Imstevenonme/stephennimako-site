@@ -57,7 +57,7 @@
         --ink-3: #646b74;
         --line: #e0ddd3;
         --line-strong: #c9c5b8;
-        --accent: #9a6206;
+        --accent: #9a6206; --accent-ink: #8a5403;
         --accent-bright: #b97a0d;
         --accent-soft: #f3e3c8;
         --chip: #efece4;
@@ -77,7 +77,7 @@
           --ink-3: #7e8694;
           --line: #232833;
           --line-strong: #333b4a;
-          --accent: #f0b64c;
+          --accent: #f0b64c; --accent-ink: #f0b64c;
           --accent-bright: #ffc95e;
           --accent-soft: #2a2113;
           --chip: #1b2029;
@@ -105,6 +105,7 @@
       .mono { font-family: "IBM Plex Mono", "Plex Mono Fallback", ui-monospace, monospace; }
       .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
       main.wrap { visibility: hidden; }
+      main.wrap section[id] { content-visibility: auto; contain-intrinsic-size: auto 700px; }
 
       /* ---------- nav ---------- */
       .nav {
@@ -218,7 +219,7 @@
 
       /* ---------- visual polish pass ---------- */
       .tag { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--chip); color: var(--ink-2); border: 1px solid var(--line); }
-      .tag.hot { background: var(--accent-soft); color: var(--accent); border-color: transparent; font-weight: 700; }
+      .tag.hot { background: var(--accent-soft); color: var(--accent-ink); border-color: transparent; font-weight: 700; }
 
       /* experience timeline */
       .timeline { position: relative; margin: 26px 0 0; padding-left: 26px; }
@@ -395,7 +396,7 @@
         --bg: #0a0c10; --bg-2: #0e1116; --surface: #12151c; --surface-2: #161a22;
         --ink: #eef0f3; --ink-2: #b7bdc7; --ink-3: #7e8694;
         --line: #232833; --line-strong: #333b4a;
-        --accent: #f0b64c; --accent-bright: #ffc95e; --accent-soft: #2a2113;
+        --accent: #f0b64c; --accent-ink: #f0b64c; --accent-bright: #ffc95e; --accent-soft: #2a2113;
         --chip: #1b2029; --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
       }
       :root[data-theme="light"] {
@@ -403,7 +404,7 @@
         --bg: #f6f5f1; --bg-2: #efede7; --surface: #ffffff; --surface-2: #faf9f6;
         --ink: #14161a; --ink-2: #454b54; --ink-3: #646b74;
         --line: #e0ddd3; --line-strong: #c9c5b8;
-        --accent: #9a6206; --accent-bright: #b97a0d; --accent-soft: #f3e3c8;
+        --accent: #9a6206; --accent-ink: #8a5403; --accent-bright: #b97a0d; --accent-soft: #f3e3c8;
         --chip: #efece4; --shadow: 0 10px 30px rgba(20, 22, 26, 0.08);
       }
       .theme-toggle {
@@ -460,7 +461,7 @@
   <body>
 <nav class="nav" aria-label="Primary">
       <div class="wrap nav-inner">
-        <a class="brand" href="#top" aria-label="Stephen Nimako Jr — home"><span class="brand-sig" aria-hidden="true">SN</span><span class="brand-name">Stephen Nimako Jr</span></a>
+        <a class="brand" href="#top" aria-label="SN Stephen Nimako Jr — home"><span class="brand-sig" aria-hidden="true">SN</span><span class="brand-name">Stephen Nimako Jr</span></a>
         <div class="nav-links" id="navLinks">
           <a href="#about">About</a>
           <a href="#experience">Experience</a>
@@ -1289,13 +1290,19 @@
       renderHero(data.hero);
       renderAbout(data.about, meta.about || {});
       renderExperience(data.experience, meta.experience || {});
-      renderSkills(data.skills, meta.skills || {});
-      renderCerts(data.certifications, meta.certifications || {});
-      renderEducation(data.education, meta.education || {});
-      renderDojo(data.dojo, meta.dojo || {}, data.dojo_loop, data.dojo_tracks, data.dojo_empty);
-      renderPath(data.path, meta.path || {});
-      var email = renderContact(data.contact, meta.contact || {});
-      initBehaviors(data.hero && data.hero.roles, email);
+      var __mainEl = document.querySelector("main.wrap");
+      if (__mainEl) __mainEl.style.visibility = "visible";
+      var renderRest = function () {
+        renderSkills(data.skills, meta.skills || {});
+        renderCerts(data.certifications, meta.certifications || {});
+        renderEducation(data.education, meta.education || {});
+        renderDojo(data.dojo, meta.dojo || {}, data.dojo_loop, data.dojo_tracks, data.dojo_empty);
+        renderPath(data.path, meta.path || {});
+        var email = renderContact(data.contact, meta.contact || {});
+        initBehaviors(data.hero && data.hero.roles, email);
+      };
+      if (window.requestIdleCallback) requestIdleCallback(renderRest, { timeout: 1200 });
+      else setTimeout(renderRest, 0);
     })
     .catch(function () {
       /* graceful degradation: chrome (nav/footer) still works, sections stay empty */
