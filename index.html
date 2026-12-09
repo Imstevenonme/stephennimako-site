@@ -1290,5 +1290,64 @@
         render();
       })();
     </script>
-  </body>
+  
+  <!-- ===== 3D Stephen guide layer (added 2026-12-08) ===== -->
+  <div id="s3dProgress" aria-hidden="true"></div>
+  <div id="s3d" class="s3d-hero">
+    <div id="s3dBubble" role="status" title="Tap to dismiss"><span id="s3dBubbleText"></span></div>
+    <div id="s3dCanvasWrap" aria-hidden="true"></div>
+    <div id="s3dFallback"><img src="profile.jpg" alt="Stephen Nimako Jr"></div>
+    <button id="s3dHit" type="button" aria-label="Say hi to Stephen"></button>
+  </div>
+  <style>
+    #s3dProgress{position:fixed;top:0;left:0;right:0;height:3px;z-index:90;
+      background:linear-gradient(90deg,var(--accent),var(--accent-bright));
+      transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+    #s3d{position:fixed;z-index:45;right:14px;bottom:6px;width:290px;height:385px;
+      pointer-events:none;transition:width .8s cubic-bezier(.22,1,.36,1),height .8s cubic-bezier(.22,1,.36,1),right .8s cubic-bezier(.22,1,.36,1),bottom .8s cubic-bezier(.22,1,.36,1)}
+    #s3d.s3d-hero{width:400px;height:520px;right:3vw;bottom:3vh}
+    #s3dCanvasWrap{position:absolute;inset:0;display:none}
+    #s3dCanvasWrap canvas{width:100%!important;height:100%!important;display:block}
+    #s3dFallback{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);
+      width:148px;height:148px;transition:width .8s,height .8s}
+    #s3d.s3d-hero #s3dFallback{width:196px;height:196px}
+    #s3dFallback img{width:100%;height:100%;object-fit:cover;border-radius:50%;
+      border:3px solid var(--accent);box-shadow:var(--shadow)}
+    #s3dBubble{position:absolute;left:50%;bottom:calc(100% - 54px);transform:translateX(-50%);
+      width:max-content;max-width:252px;background:var(--surface);color:var(--ink);
+      border:1.5px solid var(--accent);border-radius:14px;padding:9px 13px;
+      font-size:13.5px;line-height:1.38;box-shadow:var(--shadow);z-index:3;
+      pointer-events:auto;cursor:pointer;transition:opacity .3s}
+    #s3dBubble::after{content:"";position:absolute;left:50%;bottom:-7.5px;width:13px;height:13px;
+      background:var(--surface);border-right:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);
+      transform:translateX(-50%) rotate(45deg)}
+    #s3dBubble.pop{animation:s3dPop .38s ease}
+    @keyframes s3dPop{0%{scale:.8;opacity:.3}60%{scale:1.05}100%{scale:1;opacity:1}}
+    #s3dBubble.s3d-hidden{opacity:0;pointer-events:none}
+    #s3dHit{position:absolute;left:26%;bottom:3%;width:48%;height:64%;z-index:2;
+      background:transparent;border:none;border-radius:50%;cursor:pointer;pointer-events:auto}
+    #s3dHit:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    @media (max-width:680px){
+      /* keep the hero paragraph clear of the guide on phones */
+      .hero-sub{padding-right:150px}
+      #s3d{width:168px;height:224px;right:4px;bottom:4px}
+      #s3d.s3d-hero{width:218px;height:290px;right:1vw;bottom:1.5vh}
+      #s3dBubble{left:auto;right:-2px;transform:none;max-width:186px;font-size:12px;padding:8px 10px;bottom:calc(100% - 40px)}
+      #s3dBubble::after{left:auto;right:52px}
+      #s3dFallback{width:92px;height:92px;bottom:12px}
+      #s3d.s3d-hero #s3dFallback{width:124px;height:124px}
+    }
+    /* Repair (with the 3D layer): the default's wide WGU logo overflowed phone
+       screens (534px on a 390px layout), forcing mobile zoom-out. Cap it. */
+    .edu-mark.edu-logo{max-width:100%}
+    .edu-mark.edu-logo img{max-width:calc(100vw - 96px);object-fit:contain;object-position:left center}
+    @media (max-width:680px){
+      .edu-card{flex-direction:column}
+      .edu-mark.edu-logo{height:52px}
+      .edu-mark.edu-logo img{max-width:calc(100vw - 120px)}
+    }
+    @media print{#s3d,#s3dProgress{display:none}}
+  </style>
+  <script src="js/stephen3d.js" defer></script>
+</body>
 </html>
