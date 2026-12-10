@@ -53,9 +53,9 @@
         "label": "Cameras deployed in a single facility rollout at Amazon"
       },
       {
-        "value": "5",
+        "value": "6",
         "suffix": "",
-        "label": "Active certifications — AWS ×2, Cisco CCNA, CompTIA Network+, ITIL 4"
+        "label": "Active certifications — AWS ×2, Cisco CCNA, CompTIA Network+, ITIL 4, LPI Linux Essentials"
       },
       {
         "value": "3",
@@ -625,6 +625,18 @@
       "meta": "Issued: Nov 16, 2026 · Valid through Nov 17, 2029 · Score: 80% (32/40)",
       "credentialId": "GR671913923SN",
       "certFile": "certs/itil-4-foundation.pdf"
+    },
+    {
+      "name": "Linux Essentials",
+      "issuer": "Linux Professional Institute (LPI)",
+      "date": null,
+      "badge": "LPI",
+      "badgeImg": null,
+      "badgeAccent": false,
+      "description": "Linux fundamentals — the command line, open-source software, security, and system administration basics. Earned with a perfect score. Also completed WGU's D281.",
+      "meta": "Issued: Dec 10, 2026 · Never expires · Score: 800/800 · Verification code: jgutupm3pz",
+      "credentialId": "jgutupm3pz",
+      "certFile": "certs/linux-essentials.pdf"
     }
   ],
   "education": {
@@ -838,8 +850,8 @@
     },
     "certifications": {
       "heading": "Certifications",
-      "note": "5 active",
-      "sub": "Verified credentials across cloud architecture, networking, service management, and IT fundamentals."
+      "note": "6 active",
+      "sub": "Verified credentials across cloud architecture, networking, Linux, service management, and IT fundamentals."
     },
     "education": {
       "heading": "Education"
