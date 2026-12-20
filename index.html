@@ -117,8 +117,7 @@
       }
       .nav-links a:hover { color: var(--ink); text-decoration: none; background: var(--chip); }
       .nav-links a.active { color: var(--accent); background: var(--accent-soft); }
-      @media (max-width: 640px) {
-        .brand .brand-name { display: none; }
+      @media (max-width: 1024px) {
         .nav-inner { height: 58px; min-height: 58px; padding-top: 0; padding-bottom: 0; flex-wrap: nowrap; gap: 10px; }
         .nav-links {
           flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; justify-content: flex-start;
@@ -127,7 +126,11 @@
           mask-image: linear-gradient(90deg, #000 92%, transparent 100%);
         }
         .nav-links::-webkit-scrollbar { display: none; }
-        .nav-links a { padding: 6px 8px; font-size: 13px; flex: none; }
+        .nav-links a { flex: none; }
+      }
+      @media (max-width: 640px) {
+        .brand .brand-name { display: none; }
+        .nav-links a { padding: 6px 8px; font-size: 13px; }
       }
 
       /* ---------- hero ---------- */
