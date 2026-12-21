@@ -101,6 +101,9 @@ optional; when set, the card shows the school logo on a white tile instead of
 the monogram), `description` (card
 paragraph), `details` (plain label list, schema-conformant), `tags`
 (`{ "label", "hot" }` — the rendered pills; `"Cloud + Network Engineering"` is hot).
+Optional `planned`: a second education object with the same fields, rendered as an
+additional card under the main one (used for the planned MBA in Information
+Technology Management, added Dec 21, 2026).
 
 ### `dojo` — build log (currently empty)
 

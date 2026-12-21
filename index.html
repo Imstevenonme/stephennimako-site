@@ -944,30 +944,34 @@
     var root = document.getElementById("education");
     if (!root || !edu) return;
     root.appendChild(secHead("education", meta));
-    var card = el("div", "edu-card reveal");
-    if (edu.logo) {
-      var mark = el("div", "edu-mark edu-logo");
-      var lg = el("img");
-      lg.src = edu.logo;
-      lg.alt = edu.school + " logo";
-      mark.appendChild(lg);
-      card.appendChild(mark);
-    } else {
-      card.appendChild(el("div", "edu-mark", edu.mark));
+    function buildCard(e) {
+      var card = el("div", "edu-card reveal");
+      if (e.logo) {
+        var mark = el("div", "edu-mark edu-logo");
+        var lg = el("img");
+        lg.src = e.logo;
+        lg.alt = e.school + " logo";
+        mark.appendChild(lg);
+        card.appendChild(mark);
+      } else {
+        card.appendChild(el("div", "edu-mark", e.mark));
+      }
+      var inner = el("div");
+      inner.appendChild(el("h3", null, e.degree));
+      inner.appendChild(el("div", "school", e.school));
+      inner.appendChild(el("p", null, e.description));
+      var em = el("div", "edu-meta");
+      (e.tags || []).forEach(function (t) {
+        em.appendChild(el("span", "tag" + (t.hot ? " hot" : ""), t.label));
+      });
+      inner.appendChild(em);
+      inner.appendChild(el("span", "card-hint", "View details"));
+      card.appendChild(inner);
+      makeInteractive(card, eduDetail(e));
+      return card;
     }
-    var inner = el("div");
-    inner.appendChild(el("h3", null, edu.degree));
-    inner.appendChild(el("div", "school", edu.school));
-    inner.appendChild(el("p", null, edu.description));
-    var em = el("div", "edu-meta");
-    (edu.tags || []).forEach(function (t) {
-      em.appendChild(el("span", "tag" + (t.hot ? " hot" : ""), t.label));
-    });
-    inner.appendChild(em);
-    inner.appendChild(el("span", "card-hint", "View details"));
-    card.appendChild(inner);
-    makeInteractive(card, eduDetail(edu));
-    root.appendChild(card);
+    root.appendChild(buildCard(edu));
+    if (edu.planned) root.appendChild(buildCard(edu.planned));
   }
 
   function renderDojo(entries, meta, loop, tracks, emptyNote) {

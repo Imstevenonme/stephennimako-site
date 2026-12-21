@@ -659,7 +659,33 @@
         "label": "Cloud + Network Engineering",
         "hot": true
       }
-    ]
+    ],
+    "planned": {
+      "school": "Planned — the next degree after the B.S.",
+      "degree": "MBA in Information Technology Management",
+      "period": "Planned",
+      "mark": "MBA",
+      "description": "The master's Stephen is going into next. The business and leadership side of the same career — IT strategy, finance, and leading technology organizations — built on top of the engineering base.",
+      "details": [
+        "Planned",
+        "Information Technology Management",
+        "Business + IT Leadership"
+      ],
+      "tags": [
+        {
+          "label": "Planned",
+          "hot": true
+        },
+        {
+          "label": "IT Management",
+          "hot": false
+        },
+        {
+          "label": "Business Leadership",
+          "hot": false
+        }
+      ]
+    }
   },
   "dojo": [],
   "dojo_loop": {
