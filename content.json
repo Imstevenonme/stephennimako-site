@@ -55,7 +55,7 @@
       {
         "value": "6",
         "suffix": "",
-        "label": "Active certifications — AWS ×2, Cisco CCNA, CompTIA Network+, ITIL 4, LPI Linux Essentials"
+        "label": "Active certifications — AWS ×3, Cisco CCNA, CompTIA Network+, ITIL 4, LPI Linux Essentials"
       },
       {
         "value": "3",
@@ -565,6 +565,18 @@
     }
   ],
   "certifications": [
+    {
+      "name": "AWS Certified Advanced Networking — Specialty (ANS-C01)",
+      "issuer": "Amazon Web Services",
+      "date": null,
+      "badge": "ANS",
+      "badgeImg": "certs/ans-c01-certificate.png",
+      "badgeAccent": true,
+      "description": "AWS's specialty networking credential — VPC architecture, hybrid connectivity, Direct Connect, Transit Gateway, and network automation at scale. One of AWS's toughest exams, earned five days before AWS retired it.",
+      "meta": "Issued: Dec 26, 2026 · Valid through Dec 26, 2029 · Verify at aws.amazon.com/verification",
+      "credentialId": "a9fd1835d9d0409b822091e66edcf22d",
+      "certFile": "certs/ans-c01-certificate.pdf"
+    },
     {
       "name": "AWS Certified Solutions Architect — Professional",
       "issuer": "Amazon Web Services",
